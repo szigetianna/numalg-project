@@ -23,7 +23,7 @@ All generators return a `Graph` and all analysis functions take one as a paramet
 - An undirected graph stored as a dictionary of dictionaries, `{node: {neighbour: weight}}`. 
 - Every edge is stored in both directions.
 
-### Methods of Graoh class
+### Methods of Graph class
 | Method : what it does |
 |`Graph(n)` : new graph with nodes [0 ... n-1] and no edges |
 |`AddNode(u)` : adds node `u` if it doesn't exist yet |
