@@ -14,6 +14,7 @@ Install the necessary libraries
 -`library/graph.py` – the  `Graph` class
 -`library/generators/` – network generators
 -`library/analysis/` - metrics will go here
+-`library/social/` - social model 
 -`1.py` – original social model script THIS WILL NEED UPDATES
 
 ### The Graph class
@@ -38,4 +39,20 @@ All generators return a `Graph` and all analysis functions take one as a paramet
 |`MeanDegree()`  : average number of neighbours |
 |`ToNetworkX()` : creates a copy as a networkx graph |
 
+### The SocialModel class
+Our own network model, refactored from the original code on top of the `Graph` class.
+Each person has `N_Traits` many traits (0 or 1). People with similar traits are more likely to become friends (homophily).
+
+### How it works --> brief
+- **Similarity matrix** `Sim[i, j]`: The traits i and j have in common(0–1), computed once at the start with numpy.
+- **Initial links**: each pair connects with probability `BaseP*(1+Alpha*Sim[i, j])`. With `BaseP=3/N` the mean degree is about 6.
+- **One round** (`Step()`): N events (everyone acts about once), then decay.
+  -*Random meeting*: with probability `RandomMeetP`, a person meets someone similar.
+  -*Triadic closure*: i meets friend j, who introduces friend k --> i and k become friends with probability `PTriad`.
+  -*Decay*: every weight is multiplied by `Decay`if the two don't meet, and friendships below `Threshold` are deleted.
+- **Weights** are the strengths of the friendships. New friendships start at a random 0.5–1.5. `Strengthen` grows them to an upper limit: `w+Amount*(1-w /W_Max)`, so they never exceed `W_Max`.
+
+### Status 
+Not completed
+Initial Links, marked above does not exist yet.
 
