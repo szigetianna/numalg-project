@@ -77,6 +77,9 @@ Each person has `N_Traits` many traits (0 or 1). People with similar traits are 
         - tracks how many times we ran a step
 
 ### Status 
-Completed
-Lili check it pls
+Graph class: Completed
+Social class: Completed
+Erdos-Renyi class: Missing
+Visualization: Missing
+Analysis: Missing
 
