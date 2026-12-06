@@ -86,15 +86,6 @@ class SocialModel: #initial values for the social model class
                         p= Score /Score.sum())] #turns score into probability
     #random choice choses one a number from len(friends), each with probability p
 
-# T H E    M O D E L ' S   F U N C T I O N S
-
-def CreateInitialLinks(self):
-        #creates the first friendships at the start of the simmulation
-        for i in range(self.N):
-            for j in range(i+1, self.N): # only go through each pair once
-                if self.rng.random() < self.LinkProbability(i, j):
-                    self.G.AddEdge(i, j, self.NewWeight())
-
 def AddorStrengthen(self, a, b):
         #if a and b are already friends, strengthen the friendship
         #otherwise, create a new friendship with a random weight
@@ -103,6 +94,16 @@ def AddorStrengthen(self, a, b):
         else:
             if self.rng.random() < self.LinkProbability(a, b):
                 self.G.AddEdge(a, b, self.NewWeight())
+
+
+def CreateInitialLinks(self):
+        #creates the first friendships at the start of the simmulation
+        for i in range(self.N):
+            for j in range(i+1, self.N): # only go through each pair once
+                if self.rng.random() < self.LinkProbability(i, j):
+                    self.G.AddEdge(i, j, self.NewWeight())
+
+# T H E    M O D E L ' S   F U N C T I O N S
 
 def RandomMeeting(self):
      #random person meets another random person based on similarity, indepent of their existing friendships
@@ -144,7 +145,6 @@ def DecayandDelete(self):
 
 def Step(self):
     self.RandomMeeting()
-    self.AddorStrengthen()
     self.TriadicClosure()
     self.DecayAndDelete()
     self.Time += 1

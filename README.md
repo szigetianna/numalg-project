@@ -52,7 +52,31 @@ Each person has `N_Traits` many traits (0 or 1). People with similar traits are 
   -*Decay*: every weight is multiplied by `Decay`if the two don't meet, and friendships below `Threshold` are deleted.
 - **Weights** are the strengths of the friendships. New friendships start at a random 0.5–1.5. `Strengthen` grows them to an upper limit: `w+Amount*(1-w /W_Max)`, so they never exceed `W_Max`.
 
+### Structure of SocialModel class
+  1. __init__(self_graph_seed, number_of_nodes, number_of_traits, and other parameters that are explained in the file)
+    -calls CreateInitialLinks
+ 
+  2. defining helper and model functions, aka the rules (each functions role and method is explained in the .py files with comments)
+      - helper functions: 
+          LinkProbability
+          NewWeight
+          Strengthen
+          PickWeightedFriend
+          AddorStrengthen
+          CreateInitialLinks
+      - model functions: 
+          Randommeeting (only based on similarity)
+          TriadicClosure (homophily)
+          DecayandDelete (every friendship decays, then the too weak ones disappear)
+
+  3. Run function: calls Step, Steps times
+      Step function: calls
+        - random meeting function 
+        - triadic closure function
+        - decay and delete function
+        - tracks how many times we ran a step
+
 ### Status 
-Not completed
-Initial Links, marked above does not exist yet.
+Completed
+Lili check it pls
 
