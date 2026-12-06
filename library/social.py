@@ -1,10 +1,10 @@
 #this file contains the rules on how friendships (nodes on the graph) form
 #each person has a set of traits. if two people have similar traits
-# theyre more likely to from a frienship
+# theyre more likely to from a friendship
 import numpy as np
 from library.graph import Graph #importing our graph class
 
-class SocialModel: #initial vallues for the social model class
+class SocialModel: #initial values for the social model class
     def __init__(self, N=500, N_Traits=8, levels=2,
                 Alpha=2.0,  # how much similarity matters to form connections
                 BaseP=None,    # base link probability, probability of becomming friends
@@ -53,7 +53,7 @@ class SocialModel: #initial vallues for the social model class
 
         self.CreateInitialLinks() # creates first friendships at the start
 
-        # H E L P E R <3 F U N C T I O N S
+# H E L P E R <3 F U N C T I O N S
 
     def LinkProbability(self, i, j): 
         #returns probability of a link forming between i and j
@@ -88,12 +88,69 @@ class SocialModel: #initial vallues for the social model class
 
 # T H E    M O D E L ' S   F U N C T I O N S
 
-              
+def CreateInitialLinks(self):
+        #creates the first friendships at the start of the simmulation
+        for i in range(self.N):
+            for j in range(i+1, self.N): # only go through each pair once
+                if self.rng.random() < self.LinkProbability(i, j):
+                    self.G.AddEdge(i, j, self.NewWeight())
 
-        
-        
+def AddorStrengthen(self, a, b):
+        #if a and b are already friends, strengthen the friendship
+        #otherwise, create a new friendship with a random weight
+        if self.G.HasEdge(a, b):
+            self.Strengthen(a, b)
+        else:
+            if self.rng.random() < self.LinkProbability(a, b):
+                self.G.AddEdge(a, b, self.NewWeight())
 
+def RandomMeeting(self):
+     #random person meets another random person based on similarity, indepent of their existing friendships
+        if self.rng.random() < self.RandomMeetP:
+            i = self.rng.integers(0, self.N)
+            sims = self.Sim[i, :].copy() #copy so we can change it
+            sims[i] = 0 # cannot meet yourself
+            sims = sims ** self.Alpha #similarity matters more if alpha is bigger
+            if sims.sum() > 0: #if there is at least one person to meet
+                j = self.rng.choice(self.N, p=sims / sims.sum())
+                self.AddorStrengthen(i, j)
 
+def TriadicClosure(self):
+        #a friend of a friend becomes a friend
+        if self.rng.random() < self.PTriad:
+            i = self.rng.integers(0, self.N)
+            friends_i = self.G.Neighbours(i)
+            if not friends_i: return #if i has no friends, return
+            
+            j = self.PickWeightedFriend(i) #pick a friend of i
+            friends_j = self.G.Neighbours(j)
+            if not friends_j: return #if j has no friends, return
 
+            k = self.PickWeightedFriend(j) #pick a friend of j
+            if k == i: return #cannot befriend yourself
+            else:
+                self.AddorStrengthen(i, k)
+                #also strengthen connections i-j and j-k, because they met again
+                self.Strengthen(i, j)
+     
+def DecayandDelete(self):
+        #at the start of each round, we should start with previous friendships decayed and weak ones destroyyed
+        for u, v, w in self.G.Edges(): #go through each friendship
+            new_w = w * self.Decay #decay the friendship
+            if new_w < self.Threshold: #if it is too weak, delete it
+                self.G.RemoveEdge(u, v)
+            else:
+                self.G.AddEdge(u, v, new_w) #otherwise, update the weight    
 
+def Step(self):
+    self.RandomMeeting()
+    self.AddorStrengthen()
+    self.TriadicClosure()
+    self.DecayAndDelete()
+    self.Time += 1
+
+def Run(self, Steps):
+    for _ in range(Steps):
+        self.Step()
+    return self.G
 
