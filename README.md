@@ -58,19 +58,19 @@ Each person has `N_Traits` many traits (0 or 1). People with similar traits are 
  
   2. defining helper and model functions, aka the rules (each functions role and method is explained in the .py files with comments)
       - helper functions: 
-          LinkProbability
-          NewWeight
-          Strengthen
-          PickWeightedFriend
-          AddorStrengthen
-          CreateInitialLinks
+          **LinkProbability**
+          **NewWeight**
+          **Strengthen**
+          **PickWeightedFriend**
+          **AddorStrengthen**
+          **CreateInitialLinks**
       - model functions: 
-          Randommeeting (only based on similarity)
-          TriadicClosure (homophily)
-          DecayandDelete (every friendship decays, then the too weak ones disappear)
+          **Randommeeting** (only based on similarity)
+          **TriadicClosure** (homophily)
+          **DecayandDelete** (every friendship decays, then the too weak ones disappear)
 
-  3. Run function: calls Step, Steps times
-      Step function: calls
+  3. **Run** function: calls Step, Steps times
+      **Step** function: calls
         - random meeting function 
         - triadic closure function
         - decay and delete function
