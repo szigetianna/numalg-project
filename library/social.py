@@ -86,7 +86,7 @@ class SocialModel: #initial values for the social model class
                         p= Score /Score.sum())] #turns score into probability
     #random choice choses one a number from len(friends), each with probability p
 
-def AddorStrengthen(self, a, b):
+    def AddorStrengthen(self, a, b):
         #if a and b are already friends, strengthen the friendship
         #otherwise, create a new friendship with a random weight
         if self.G.HasEdge(a, b):
@@ -96,7 +96,7 @@ def AddorStrengthen(self, a, b):
                 self.G.AddEdge(a, b, self.NewWeight())
 
 
-def CreateInitialLinks(self):
+    def CreateInitialLinks(self):
         #creates the first friendships at the start of the simmulation
         for i in range(self.N):
             for j in range(i+1, self.N): # only go through each pair once
@@ -134,7 +134,7 @@ def TriadicClosure(self):
                 #also strengthen connections i-j and j-k, because they met again
                 self.Strengthen(i, j)
      
-def DecayandDelete(self):
+def DecayAndDelete(self):
         #at the start of each round, we should start with previous friendships decayed and weak ones destroyyed
         for u, v, w in self.G.Edges(): #go through each friendship
             new_w = w * self.Decay #decay the friendship
