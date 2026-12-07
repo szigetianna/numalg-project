@@ -105,8 +105,8 @@ class SocialModel: #initial values for the social model class
 
 # T H E    M O D E L ' S   F U N C T I O N S
 
-def RandomMeeting(self):
-     #random person meets another random person based on similarity, indepent of their existing friendships
+    def RandomMeeting(self):
+        #random person meets another random person based on similarity, indepent of their existing friendships
         if self.rng.random() < self.RandomMeetP:
             i = self.rng.integers(0, self.N)
             sims = self.Sim[i, :].copy() #copy so we can change it
@@ -116,7 +116,7 @@ def RandomMeeting(self):
                 j = self.rng.choice(self.N, p=sims / sims.sum())
                 self.AddorStrengthen(i, j)
 
-def TriadicClosure(self):
+    def TriadicClosure(self):
         #a friend of a friend becomes a friend
         if self.rng.random() < self.PTriad:
             i = self.rng.integers(0, self.N)
@@ -134,7 +134,7 @@ def TriadicClosure(self):
                 #also strengthen connections i-j and j-k, because they met again
                 self.Strengthen(i, j)
      
-def DecayAndDelete(self):
+    def DecayAndDelete(self):
         #at the start of each round, we should start with previous friendships decayed and weak ones destroyyed
         for u, v, w in self.G.Edges(): #go through each friendship
             new_w = w * self.Decay #decay the friendship
@@ -143,14 +143,14 @@ def DecayAndDelete(self):
             else:
                 self.G.AddEdge(u, v, new_w) #otherwise, update the weight    
 
-def Step(self):
-    self.RandomMeeting()
-    self.TriadicClosure()
-    self.DecayAndDelete()
-    self.Time += 1
+    def Step(self):
+        self.RandomMeeting()
+        self.TriadicClosure()
+        self.DecayAndDelete()
+        self.Time += 1
 
-def Run(self, Steps):
-    for _ in range(Steps):
-        self.Step()
-    return self.G
+    def Run(self, Steps):
+        for _ in range(Steps):
+            self.Step()
+        return self.G
 

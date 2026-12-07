@@ -56,20 +56,22 @@ Each person has `N_Traits` many traits (0 or 1). People with similar traits are 
   1. __init__(self_graph_seed, number_of_nodes, number_of_traits, and other parameters that are explained in the file)
     -calls CreateInitialLinks
  
-  2. defining helper and model functions, aka the rules (each functions role and method is explained in the .py files with comments)
-      - helper functions: 
+  2.helper functions: 
           **LinkProbability**
           **NewWeight**
           **Strengthen**
           **PickWeightedFriend**
           **AddorStrengthen**
           **CreateInitialLinks**
-      - model functions: 
+
+The init function and the helper functions are attributes of the socialmodel class.
+
+  3. model functions: 
           **Randommeeting** (only based on similarity)
           **TriadicClosure** (homophily)
           **DecayandDelete** (every friendship decays, then the too weak ones disappear)
 
-  3. **Run** function: calls Step, Steps times
+  4. **Run** function: calls Step, Steps times
       **Step** function: calls
         - random meeting function 
         - triadic closure function

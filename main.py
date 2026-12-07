@@ -1,4 +1,4 @@
-from library.generators.social import SocialModel
+from library.social import SocialModel
 
 model = SocialModel(N=100, Seed=42)
 G = model.Run(500)
