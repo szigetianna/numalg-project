@@ -23,3 +23,11 @@ G_fast = ErdosRenyiFast(N, p, Seed=42)
 print(G_fast.NumberOfNodes())
 print(G_fast.NumberOfEdges())
 print(G_fast.MeanDegree())
+
+#test analysis
+from library.analysis.analysis import AnalyzeGraph
+
+results = AnalyzeGraph(G)
+print(results)
+#test results are correct, but they need formatting to be readable inside terminal.
+#this is not priority, since result are going to be displayed in visualization anyway.

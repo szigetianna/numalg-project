@@ -199,9 +199,6 @@ def AnalyzeGraph(G: Graph):
         "degree_distribution": DegreeDistribution(G),
 
         "clustering": Clustering,
-        "average_clustering": AverageClustering(
-            G, Clustering
-        ),
 
         "degree_centrality": DegreeCentrality(G),
         "betweenness_centrality": BetweennessCentrality(G),
