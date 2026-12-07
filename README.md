@@ -64,8 +64,6 @@ Each person has `N_Traits` many traits (0 or 1). People with similar traits are 
           **AddorStrengthen**
           **CreateInitialLinks**
 
-The init function and the helper functions are attributes of the socialmodel class.
-
   3. model functions: 
           **Randommeeting** (only based on similarity)
           **TriadicClosure** (homophily)
@@ -77,11 +75,14 @@ The init function and the helper functions are attributes of the socialmodel cla
         - triadic closure function
         - decay and delete function
         - tracks how many times we ran a step
+  5. All of these functions are attributes of the class.
 
 ### Status 
 Graph class: Completed
 Social class: Completed
-Erdos-Renyi class: Missing
+Erdos-Renyi class: Completed
 Visualization: Missing
 Analysis: Missing
+Potential for improvement: 
+  --implement other graph model: Missing
 
