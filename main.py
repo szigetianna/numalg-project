@@ -30,4 +30,4 @@ from library.analysis.analysis import AnalyzeGraph
 results = AnalyzeGraph(G)
 print(results)
 #test results are correct, but they need formatting to be readable inside terminal.
-#this is not priority, since result are going to be displayed in visualization anyway.
+#this is not a priority, since results are going to be displayed in visualization anyway.
