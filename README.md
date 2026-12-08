@@ -291,3 +291,6 @@ Potential for improvement:
   --implement other graph model: Missing
 Main: Works but not completed
 
+notes: clustering és average clustering 
+szín skála
+számok meaning in graph
