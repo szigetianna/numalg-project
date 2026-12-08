@@ -249,12 +249,45 @@ The `AnalyzeGraph(G)` function collects all calculated properties into a single 
 - `betweenness_centrality`
 - `eigenvector_centrality`
 
+### main.py
+Builds every model for every N, analyses them and passes the results to the plots.
+
+**Settings**
+1. `SIZES=[100, 500, 1000]` : graph sizes to test (5000 works, but takes several minutes)
+2. `SEED=42` : makes every run reproducible
+3. `MEAN_K=6` : target mean degree, the same for every model so they can be compared
+
+**Functions**
+| `BuildModels(N)` : returns `{model name: Graph}`. Erdős–Rényi with `p = MEAN_K/(N-1)` and the social model after `20*N` steps |
+| `Theory(model, N)` : theoretical predictions (only for ER, `None` for the others) |
+| `SummaryRow(model, N, r)` : one row of averages per graph, used by the scaling plot |
+| `main()` : the loop over every N and model, then calls `ShowAll()` |
+
+**Theoretical values for Erdős–Rényi**
+- Average clustering: `C = p = (k)/(N-1)`, since any two neighbours of a node are connected with probability p.
+- Average path length: `L ≈ ln(N) / ln(k)`.
+
+**Data collected in `main()`**
+- `rows`: list of dicts, one per graph: `model`, `N`, `avg_clustering`, `avg_path_reachable`, `clustering_theory`, `path_theory`.
+- `full`: dict, `(model, N)` --> everything `AnalyzeGraph` returned for that graph.
+- `ego_graphs`: dict, model --> graph of the smallest N (larger ones are too crowded to draw).
+
+### Visualization (viz.py)
+`ShowAll()` draws every figure, then `plt.show().
+
+- `EgoNetwork(G, Title)` : the most connected person (largest weighted degree) and everyone within 2 steps of them. Bigger, darker circle = stronger connections, thicker edge = stronger friendship. Labels only for the center and its direct friends. One window per model.
+- `DegreeDistributions(Full, Models, Sizes)` : P(k) for every model, one line per N 
+- `Scaling(Rows, Models)` : average clustering and average path length vs N (log scale), dashed line = ER theory 
+
+
+
 ### Status 
 Graph class: Completed
 Social class: Completed
 Erdos-Renyi class: Completed, needs checking by Lili
-Visualization: Missing
+Visualization: Works but not completed
 Analysis: Completed, needs checking by Lili
 Potential for improvement: 
   --implement other graph model: Missing
+Main: Works but not completed
 
